@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Research Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1a2a6c, #2c3e50);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .slide-counter {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .slide-title {
+            color: #1a2a6c;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fdbb2d;
+            font-size: 1.8rem;
+        }
+        
+        .slide-content {
+            flex: 1;
+            line-height: 1.6;
+        }
+        
+        .content-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: #b21f1f;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .bullet-list {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .bullet-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .bullet-list li:before {
+            content: "•";
+            color: #fdbb2d;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .highlight-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1a2a6c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: #f1f1f1;
+        }
+        
+        button {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2c3e50;
+        }
+        
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background: #e0e0e0;
+            margin-top: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #fdbb2d;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .presentation-container {
+                height: 500px;
+            }
+            
+            .slide-title {
+                font-size: 1.4rem;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="header">
+            <div class="logo">Data Science Research Proposal:Predicting Maize Crop Yield Using Machine Learning and Environmental Data in Kenya </div>
+            <div class="slide-counter">Slide <span id="current-slide">1</span> of <span id="total-slides">14</span></div>
+        </div>
+        
+        <div class="slides-container">
+            <!-- Slide 1: Title -->
+            <div class="slide active" id="slide1">
+                <h1 class="slide-title">Data Science Research Proposal</h1>
+                <div class="slide-content">
+                    <div class="diagram">
+                        <div class="circle">From Problem to Solution<br>Through Data Science</div>
+                    </div>
+                    <div class="highlight-box">
+                        <p> a structured approach to developing a data science solution using the Design Science Research methodology.</p>
+                    </div>
+                    <div class="content-section">
+                        <p>The proposal starts from problem identification through solution design and evaluation.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Background and Motivation -->
+            <div class="slide" id="slide2">
+                <h1 class="slide-title">1.1 Background and Motivation</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Real-World Context</h3>
+                        <ul class="bullet-list">
+                            <li>Describe the environment where the problem exists (industry, business process, social challenge)</li>
+                            <li>Use statistics, trends, and literature to establish domain importance</li>
+                            <li>Highlight the data-centric nature of the problem</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Data Science Focus</h3>
+                        <ul class="bullet-list">
+                            <li>Volume, variety, and velocity of relevant data</li>
+                            <li>Current inability to extract value from available data</li>
+                            <li>Opportunity for data science intervention</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Goal:</strong> Convince the reader that this area is important and ripe for a data science solution.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Problem Statement -->
+            <div class="slide" id="slide3">
+                <h1 class="slide-title">1.2 Problem Statement</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Precise Problem Definition</h3>
+                        <div class="highlight-box">
+                            <p><strong>Structure:</strong> "The problem is that [specific stakeholders] are unable to [achieve a desired outcome] effectively because of [key limitations in current methods, models, or systems]."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Data Science Focus</h3>
+                        <ul class="bullet-list">
+                            <li>Frame as a capability gap</li>
+                            <li>Example: "E-commerce managers cannot accurately forecast demand for new products because existing statistical models fail to incorporate and analyze real-time social media sentiment and competitor pricing data."</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Key Elements</h3>
+                        <ul class="bullet-list">
+                            <li>Specific stakeholders</li>
+                            <li>Desired outcome</li>
+                            <li>Current limitations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Research Questions -->
+            <div class="slide" id="slide4">
+                <h1 class="slide-title">1.3 Research Questions (RQs)</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Characteristics of Good RQs</h3>
+                        <ul class="bullet-list">
+                            <li>Clear and focused</li>
+                            <li>Researchable</li>
+                            <li>Directly connected to the problem</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Example Research Questions</h3>
+                        <div class="highlight-box">
+                            <ul class="bullet-list">
+                                <li>How do climatic and environmental factors influence maize yield in Kenya?</li>
+				<li>What type of machine learning model can best predict maize crop yield based on available data?</li>
+                                <li>How can a novel ensemble model be designed to improve forecasting accuracy over existing baseline models (X, Y, Z)?</li>
+                                <li>To what extent does the proposed artifact improve decision-making efficacy for its intended users?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Research Objectives -->
+            <div class="slide" id="slide5">
+                <h1 class="slide-title">1.4 Research Objectives</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Purpose</h3>
+                        <p>State what you plan to do to answer your Research Questions. These are your active goals.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Example Objectives</h3>
+                        <div class="highlight-box">
+                            <ul class="bullet-list">
+                                <li>To analyze the relationship between climatic factors (rainfall, temperature, humidity) and maize yield in selected counties in Kenya.</li>
+				<li>To review existing solutions on Crop Yield in Kenya</li>
+                                <li>To develop a machine learning model for predicting maize crop yield using historical and environmental data.</li>
+                                <li>To evaluate the accuracy and reliability of different machine learning algorithms in predicting maize yield.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Alignment</h3>
+                        <p>Each objective should directly support answering one or more research questions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Significance and Expected Contributions -->
+            <div class="slide" id="slide6">
+                <h1 class="slide-title">1.5 Significance and Expected Contributions</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Theoretical Contribution</h3>
+                        <ul class="bullet-list">
+                            <li>Advance knowledge in data science</li>
+                            <li>New methods for feature engineering</li>
+                            <li>Novel model architectures</li>
+                            <li>DSR methodology patterns</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Practical Contribution</h3>
+                        <ul class="bullet-list">
+                            <li>Working prototype or tool</li>
+                            <li>Guidelines for practitioners</li>
+                            <li>Solution for target stakeholders</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Goal:</strong> Show why your research matters to both academia and industry.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Scope and Delimitations -->
+            <div class="slide" id="slide7">
+                <h1 class="slide-title">1.6 Scope and Delimitations</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Purpose</h3>
+                        <p>Define the boundaries of your work to manage expectations.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Examples of Delimitations</h3>
+                        <div class="highlight-box">
+                            <ul class="bullet-list">
+                                <li>"The study will focus on the fashion retail sector only."</li>
+                                <li>"The artifact will be designed for batch processing, not real-time inference."</li>
+                                <li>"The evaluation will use data from Source A and B, but not C."</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Benefits</h3>
+                        <ul class="bullet-list">
+                            <li>Prevents scope creep</li>
+                            <li>Sets clear expectations</li>
+                            <li>Helps focus research efforts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Literature Review Introduction -->
+            <div class="slide" id="slide8">
+                <h1 class="slide-title">2.1-2.2 Literature Review Introduction</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Purpose</h3>
+                        <p>Demonstrate scholarly knowledge and identify the gap your artifact will fill.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">2.1 Introduction to the Literature</h3>
+                        <ul class="bullet-list">
+                            <li>Overview of key research areas relevant to your problem</li>
+                            <li>Establish the academic context</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">2.2 Review of the Problem Domain</h3>
+                        <ul class="bullet-list">
+                            <li>Literature exploring the problem from business, social, or technical perspectives</li>
+                            <li>Demonstrate deep understanding of the context</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p>A thorough literature review establishes credibility and identifies the research gap.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 9: Existing Solutions and Theoretical Foundations -->
+            <div class="slide" id="slide9">
+                <h1 class="slide-title">2.3-2.4 Existing Solutions & Theoretical Foundations</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">2.3 Review of Existing Solutions</h3>
+                        <ul class="bullet-list">
+                            <li>Critical analysis of existing algorithms, models, and systems</li>
+                            <li>Identify shortcomings (poor accuracy, lack of explainability, inability to scale)</li>
+                            <li>Directly justifies the need for your new artifact</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">2.4 Theoretical Foundations</h3>
+                        <ul class="bullet-list">
+                            <li>Machine Learning Theory (LSTMs, Graph Neural Networks)</li>
+                            <li>Computer Science Theory (database theory, distributed systems)</li>
+                            <li>Cognitive Science Theory (human decision-making)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Goal:</strong> Show that your design isn't arbitrary; it's grounded in established science.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 10: DSR Methodology and Research Gap -->
+            <div class="slide" id="slide10">
+                <h1 class="slide-title">2.5-2.6 DSR Methodology & Research Gap</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">2.5 Design Science Research as Methodology</h3>
+                        <ul class="bullet-list">
+                            <li>Introduce DSR and cite key scholars (Hevner, March, Smith)</li>
+                            <li>Explain core concepts: Artifacts, Build-Evaluate cycles, Knowledge Contribution</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">2.6 Synthesis and Research Gap</h3>
+                        <div class="highlight-box">
+                            <p>"While existing research has explored X and Y, there is a lack of a designed artifact that addresses the specific limitation Z, as identified in section 2.3. This research will fill that gap by creating and evaluating a novel [type of artifact]."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <p>The research gap statement directly connects your literature review to your proposed solution.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 11: Research Methodology -->
+            <div class="slide" id="slide11">
+                <h1 class="slide-title">3.1-3.2 Research Methodology</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">3.1 Research Paradigm: Design Science Research</h3>
+                        <ul class="bullet-list">
+                            <li>Justify why DSR is the correct paradigm</li>
+                            <li>State that primary output will be a novel and purposeful artifact</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">3.2 Research Design and Process</h3>
+                        <p>Outline the high-level DSR process (6-step framework):</p>
+                        <div class="highlight-box">
+                            <ol class="bullet-list">
+                                <li>Problem Identification & Motivation</li>
+                                <li>Define Objectives for a Solution</li>
+                                <li>Design & Development (Build phase)</li>
+                                <li>Demonstration</li>
+                                <li>Evaluation</li>
+                                <li>Communication</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 12: Artifact Description and Data Collection -->
+            <div class="slide" id="slide12">
+                <h1 class="slide-title">3.3-3.4 Artifact Description & Data Collection</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">3.3 Artifact Description</h3>
+                        <p>Describe what you will build (DSR artifact types):</p>
+                        <ul class="bullet-list">
+                            <li><strong>Constructs:</strong> Vocabulary and concepts (e.g., new data taxonomy)</li>
+                            <li><strong>Models:</strong> Abstract representations (e.g., neural network architecture)</li>
+                            <li><strong>Methods:</strong> Algorithms and procedures (e.g., feature engineering method)</li>
+                            <li><strong>Instantiations:</strong> Working prototypes (e.g., software tool, dashboard)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">3.4 Data Collection and Preparation</h3>
+                        <ul class="bullet-list">
+                            <li>Data Sources: Public datasets, web scraping, company data</li>
+                            <li>Data Description: Volume, format, key variables</li>
+                            <li>Preprocessing Plan: Handling missing values, normalization, feature engineering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 13: Design, Development and Evaluation Plan -->
+            <div class="slide" id="slide13">
+                <h1 class="slide-title">3.5-3.6 Design, Development & Evaluation Plan</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">3.5 Design and Development Plan (Build Phase)</h3>
+                        <ul class="bullet-list">
+                            <li>System Architecture: Components diagram and description</li>
+                            <li>Algorithm/Model Selection & Justification</li>
+                            <li>Implementation Tools: Languages, libraries, platforms</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">3.6 Evaluation Plan (Evaluate Phase)</h3>
+                        <p>Multiple evaluation methods from Hevner's framework:</p>
+                        <ul class="bullet-list">
+                            <li><strong>Technical Performance:</strong> Standard ML metrics, comparison to baselines</li>
+                            <li><strong>Human-Centric Evaluation:</strong> User studies, case studies, surveys</li>
+                            <li><strong>Descriptive Evaluation:</strong> How artifact instantiates theory</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 14: Ethical Considerations and Conclusion -->
+            <div class="slide" id="slide14">
+                <h1 class="slide-title">3.7 Ethical Considerations & Conclusion</h1>
+                <div class="slide-content">
+                    <div class="content-section">
+                        <h3 class="section-title">3.7 Ethical Considerations</h3>
+                        <ul class="bullet-list">
+                            <li>Data Ethics: Provenance, privacy, anonymity, terms of use</li>
+                            <li>Algorithmic Fairness & Bias: Audit for potential bias</li>
+                            <li>Model Explainability: Ensure interpretability</li>
+                            <li>IRB Approval: For user studies</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Expected Outputs</h3>
+                        <ul class="bullet-list">
+                            <li>Primary artifact (prototype, algorithm)</li>
+                            <li>Research thesis</li>
+                            <li>Published paper</li>
+                            <li>Dataset created</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Conclusion:</strong> This structured approach enables a rigorous, convincing proposal that clearly articulates the journey from a data-rich problem to a scientifically evaluated data science solution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="prev-btn" disabled>Previous</button>
+            <div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-bar"></div>
+                </div>
+            </div>
+            <button id="next-btn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideEl = document.getElementById('current-slide');
+            const totalSlidesEl = document.getElementById('total-slides');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            totalSlidesEl.textContent = totalSlides;
+            
+            function updateSlide() {
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                
+                currentSlideEl.textContent = currentSlide + 1;
+                
+                // Update progress bar
+                progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+                
+                // Update button states
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+            }
+            
+            prevBtn.addEventListener('click', function() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Initialize
+            updateSlide();
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    prevBtn.click();
+                } else if (e.key === 'ArrowRight') {
+                    nextBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
